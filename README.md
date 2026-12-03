@@ -613,3 +613,40 @@ Qua quá trình thực hiện Bài tập lớn học phần **Phát triển ứn
 ### 2. Hướng phát triển mở rộng
 * **Kết nối trực tiếp cơ sở dữ liệu MariaDB:** Bổ sung gói `node-red-node-mysql` vào container `btl_nodered` để chuyển đổi dữ liệu sinh viên từ mảng tĩnh sang lưu trữ bền vững trong cơ sở dữ liệu `btl_mariadb` đã triển khai sẵn, hỗ trợ đầy đủ các thao tác `CREATE`, `READ`, `UPDATE`, `DELETE` (CRUD).
 * **Tăng cường bảo mật API:** Bổ sung cơ chế xác thực bằng mã thông báo **JWT (JSON Web Token)** hoặc **API Key** trong header yêu cầu để kiểm soát quyền truy cập vào các Endpoint chỉnh sửa dữ liệu.
+
+---
+
+# PHẦN 3: ĐÓNG GÓI MÃ NGUỒN VÀ ĐẨY BÁO CÁO LÊN GITHUB
+
+## 1. Quy chuẩn tổ chức kho lưu trữ trực tuyến
+Toàn bộ mã nguồn ứng dụng, tệp cấu hình điều phối container, tài liệu báo cáo Markdown (`README.md`), bản xuất báo cáo (`README.pdf`) và thư mục tư liệu hình ảnh (`images/`) được đóng gói và lưu trữ trực tuyến trên nền tảng **GitHub** ở chế độ **Công khai (Public)**:
+
+* **Đường dẫn kho lưu trữ (Repository):** https://github.com/k235480106080-glitch/BTL_Web_TranHoangXuanVu_K235480106080
+* **Nhánh lưu trữ chính (Branch):** `main`
+* **Cơ chế bảo mật thông tin nhạy cảm:** Khai báo tệp `.env` trong `.gitignore` để loại trừ toàn bộ mật khẩu cơ sở dữ liệu MariaDB và mã định danh `TUNNEL_TOKEN` của Cloudflare trước khi đẩy lên kho công khai.
+
+## 2. Quy trình khởi tạo Git và đẩy dự án lên GitHub
+Thực hiện khởi tạo kho chứa cục bộ trên môi trường **Ubuntu WSL2**, liên kết với kho lưu trữ từ xa (Remote Repository) trên GitHub và đẩy toàn bộ dự án bằng bộ lệnh Git tiêu chuẩn:
+
+```bash
+# 1. Di chuyển vào thư mục gốc dự án và khởi tạo Git
+cd ~/BTL_Web_TranHoangXuanVu_K235480106080
+git init -b main
+
+# 2. Kiểm tra danh sách tệp đưa vào vùng chuẩn bị (đảm bảo .env đã được loại trừ)
+git status
+git add .
+
+# 3. Đóng gói phiên bản (Commit) và đẩy toàn bộ lên nhánh main của GitHub
+git commit -m "Hoan thien ma nguon BTL Web, bao cao README.md va thu muc anh minh chung"
+git remote add origin [https://github.com/k235480106080-glitch/BTL_Web_TranHoangXuanVu_K235480106080.git](https://github.com/k235480106080-glitch/BTL_Web_TranHoangXuanVu_K235480106080.git)
+git push -u origin main
+```
+
+## 3. Ảnh chụp minh chứng kết quả lưu trữ trên GitHub
+
+### a) Quá trình kiểm tra trạng thái và đẩy mã nguồn từ Ubuntu WSL2
+![Quá trình thực thi lệnh Git push lên GitHub](images/github_git_push.png)
+
+### b) Giao diện kho lưu trữ Public và tài liệu báo cáo hiển thị trên GitHub
+![Kho lưu trữ Public đầy đủ mã nguồn và báo cáo trên GitHub](images/github_repo_public.png)

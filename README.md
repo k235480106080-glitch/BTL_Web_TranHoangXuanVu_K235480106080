@@ -152,12 +152,22 @@ BTL_Web_TranHoangXuanVu_K235480106080/
 ```
 
 ### 3.2. Cấu hình Cloudflare Tunnel và định tuyến tên miền phụ
-* Khởi tạo Tunnel có tên **`BTL-Web-TranHoangXuanVu`** trên bảng điều khiển **Cloudflare Zero Trust** (`Networks -> Tunnels`).
+* Khởi tạo Tunnel có tên **`BTL-Web-TranHoangXuanVu`** trên bảng điều khiển **Cloudflare Zero Trust** (`Networks -> Tunnels`) và kích hoạt kết nối đạt trạng thái **Healthy**.
 * Cấu hình 02 đường dẫn ứng dụng công khai (**Published Application Routes**) trên tên miền chính `hoangvu057.id.vn` trỏ cùng về dịch vụ nội bộ **`http://nginx:80`**:
-  1. **Subdomain `web1` + Domain `hoangvu057.id.vn`** $\rightarrow$ Service: `HTTP://nginx:80`
-  2. **Subdomain `web2` + Domain `hoangvu057.id.vn`** $\rightarrow$ Service: `HTTP://nginx:80`
+  1. **Subdomain `web1` + Domain `hoangvu057.id.vn`** -> Service: `HTTP://nginx:80`
+  2. **Subdomain `web2` + Domain `hoangvu057.id.vn`** -> Service: `HTTP://nginx:80`
 * Cloudflare tự động cấp phát bản ghi DNS dạng `CNAME` trỏ tới địa chỉ định danh Tunnel (`<tunnel-id>.cfargotunnel.com`) và kích hoạt chứng chỉ bảo mật **SSL/TLS (HTTPS)** cho cả hai tên miền phụ.
 
+#### a) Trạng thái khởi tạo Tunnel (`BTL-Web-TranHoangXuanVu`) hoạt động ổn định (Healthy)
+![Trạng thái Tunnel Healthy trên Cloudflare Zero Trust](images/tunnel.png)
+
+#### b) Cấu hình định tuyến tên miền phụ thứ nhất (`web1.hoangvu057.id.vn` -> `http://nginx:80`)
+![Cấu hình chi tiết Route cho Website 1](images/web1.png)
+
+#### c) Cấu hình định tuyến tên miền phụ thứ hai (`web2.hoangvu057.id.vn` -> `http://nginx:80`)
+![Cấu hình chi tiết Route cho Website 2](images/web2.png)
+
+#### d) Danh sách tổng hợp Routes đã kích hoạt trên Cloudflare Tunnel
 ![Cấu hình Cloudflare Tunnel và Routes](images/b1_02_cloudflare_tunnel.png)
 
 ### 3.3. Mã nguồn tệp cấu hình `docker-compose.yml`
@@ -243,7 +253,11 @@ docker compose up -d
 docker compose ps
 ```
 
+#### a) Trạng thái 05 container hoạt động đồng thời trên Ubuntu WSL2
 ![Trạng thái 5 container chạy đồng thời](images/b1_03_docker_compose_ps.png)
+
+#### b) Đối chiếu quá trình khởi chạy container và bảng Routes trên Cloudflare
+![Quá trình khởi chạy container và đối chiếu Routes](images/b3.png)
 
 ---
 

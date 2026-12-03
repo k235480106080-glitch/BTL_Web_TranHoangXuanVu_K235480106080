@@ -582,7 +582,7 @@ Giao diện `web2/index.html` sử dụng **Fetch API** kết hợp cú pháp b�
 #### a) Trạng thái tải dữ liệu mặc định (`https://web2.hoangvu057.id.vn`)
 ![Giao diện Website 2 gọi API mặc định](images/b2_04_web2_api_macdinh.png)
 
-#### b) Trạng thái lọc dữ liệu động theo mức tối thiểu (`?min=300`)
+#### b) Trạng thái lọc dữ liệu động theo mức tối thiểu (`?min=400`)
 ![Giao diện Website 2 sau khi lọc dữ liệu](images/b2_05_web2_api_loc_dulieu.png)
 
 ---
